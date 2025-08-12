@@ -1,0 +1,27 @@
+name: regfast
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11.7
+  - pip
+  - pip:
+      - anthropic==0.20.0
+      - beautifulsoup4==4.12.3
+      - colorama==0.4.6
+      - fastapi==0.110.0
+      - html2text==2024.2.26
+      - memory-profiler==0.61.0
+      - openai==1.4.0
+      - pydantic-core==2.16.3
+      - python-decouple==3.8
+      - pytz==2024.1
+      - ratelimit==2.2.1
+      - requests==2.31.0
+      - supabase==2.4.5
+      - tenacity==8.1.0
+      - tiktoken==0.5.1
+      - uvicorn[standard]==0.27.1
+      - voyageai==0.2.3
+      - websockets>=10.0
+      - python-multipart>=0.0.5 

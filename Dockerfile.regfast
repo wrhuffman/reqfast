@@ -1,0 +1,32 @@
+FROM continuumio/miniconda3
+
+WORKDIR /app
+
+# Create data directory
+RUN mkdir -p /app/data/cfr/maps
+
+# Copy the environment.yml file and create the Conda environment
+COPY regfast/environment.yml .
+RUN conda env create -f environment.yml
+
+# Make RUN commands use the new environment
+SHELL ["conda", "run", "-n", "regfast", "/bin/bash", "-c"]
+
+# Copy application files
+COPY regfast /app/regfast
+COPY lib /app/lib
+COPY clients /app/clients
+COPY config.py /app/config.py
+# COPY data/cfr /app/data/cfr
+COPY regfast/.env /app/.env
+
+# Set environment variables
+ENV $(cat /app/.env | xargs)
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+
+# Expose port 8000
+EXPOSE 8000
+
+# Update the entry point with correct WebSocket configurations
+CMD ["sh", "-c", "conda run --no-capture-output -n regfast uvicorn regfast.chat_api:app --host 0.0.0.0 --port=${PORT:-8000} --ws auto --ws-ping-interval=20"]

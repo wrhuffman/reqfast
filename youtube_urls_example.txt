@@ -1,0 +1,10 @@
+# Example YouTube URLs file
+# Add your YouTube video URLs here, one per line
+# Lines starting with # are ignored
+
+# Example URLs (replace with your actual URLs):
+# https://www.youtube.com/watch?v=dQw4w9WgXcQ
+# https://youtu.be/dQw4w9WgXcQ
+# https://www.youtube.com/watch?v=example123
+
+# Add your URLs below: 
